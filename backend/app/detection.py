@@ -21,6 +21,7 @@ class Detector:
     def load(self):
         try:
             verify()
+            os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
             import torch
             from ultralytics import YOLO
             torch.set_num_threads(min(4, os.cpu_count() or 1))

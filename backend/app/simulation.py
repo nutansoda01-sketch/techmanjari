@@ -14,6 +14,7 @@ class Simulation:
         self.position = {"A": 245., "B": 80., "C": 150.}
         self.speed = {key: 45. for key in self.position}
         self.tracked = None
+        self.warned_until = {}
         self.distance = None
         self.eta = None
 
@@ -42,6 +43,9 @@ class Simulation:
         dt = elapsed * self.settings.rate
         self.clock += dt
         route = ROUTES["central"]
+        for key, crossing in list(self.warned_until.items()):
+            if self.position["B"] > crossing:
+                del self.warned_until[key]
         ahead = []
         for hazard in self.db.hazards(active=True):
             distance = route.ahead(self.position["B"], hazard)
@@ -55,10 +59,12 @@ class Simulation:
                        (self.eta <= self.settings.warning_seconds or self.tracked == hazard["id"])):
             target = hazard["id"]
         if self.tracked != target:
-            if self.tracked:
+            if self.tracked and (self.tracked not in self.warned_until or
+                                 not any(h["id"] == self.tracked for _, h in ahead)):
                 self.db.log("cleared", "Road hazard cleared", "B", self.tracked)
-            if target:
+            if target and target not in self.warned_until:
                 self.db.log("warning", f"{hazard['type'].capitalize()} ahead", "B", target)
+                self.warned_until[target] = self.position["B"] + distance
         self.tracked = target
         desired = 18 if target else 45
         change = min(abs(desired - self.speed["B"]), 5 * dt)

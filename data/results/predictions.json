@@ -21,9 +21,13 @@
   },
   "threshold": 0.35,
   "images": {
+    "asphalt-hump.jpg": {
+      "boxes": [],
+      "latency_ms": 348.0
+    },
     "clear-road.jpg": {
       "boxes": [],
-      "latency_ms": 375.1
+      "latency_ms": 207.1
     },
     "multiple-potholes.jpg": {
       "boxes": [
@@ -78,7 +82,7 @@
           ]
         }
       ],
-      "latency_ms": 208.6
+      "latency_ms": 221.6
     },
     "painted-bump.jpg": {
       "boxes": [
@@ -93,19 +97,23 @@
           ]
         }
       ],
-      "latency_ms": 181.5
+      "latency_ms": 183.3
     },
     "pothole.jpg": {
       "boxes": [],
-      "latency_ms": 188.7
+      "latency_ms": 190.0
     },
     "road-shadows.jpg": {
       "boxes": [],
-      "latency_ms": 170.0
+      "latency_ms": 169.3
+    },
+    "rubber-hump.jpg": {
+      "boxes": [],
+      "latency_ms": 182.3
     },
     "unpainted-bump.jpg": {
       "boxes": [],
-      "latency_ms": 187.7
+      "latency_ms": 182.1
     }
   }
 }

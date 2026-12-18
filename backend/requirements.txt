@@ -2,10 +2,15 @@ fastapi==0.116.1
 uvicorn[standard]==0.35.0
 python-multipart==0.0.20
 ultralytics==8.3.203
-torch==2.7.1
-torchvision==0.22.1
+torch==2.7.1; sys_platform != "darwin" or platform_machine != "x86_64"
+torch==2.2.2; sys_platform == "darwin" and platform_machine == "x86_64"
+torchvision==0.22.1; sys_platform != "darwin" or platform_machine != "x86_64"
+torchvision==0.17.2; sys_platform == "darwin" and platform_machine == "x86_64"
 opencv-python==4.11.0.86
 numpy==1.26.4
 pydantic==2.11.7
 httpx==0.28.1
 pytest==8.4.1
+
+wsproto==1.2.0
+python-dotenv==1.1.1

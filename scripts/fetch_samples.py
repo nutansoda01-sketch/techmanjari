@@ -13,6 +13,8 @@ SCENES = {
     "painted-bump": "Speed bump with checkerboard marking (42111632422).jpg",
     "unpainted-bump": "Speed bump before bend near Aggons Farm - geograph.org.uk - 1531727.jpg",
     "clear-road": "Straight and empty road (6167822122).jpg",
+    "rubber-hump": "Rubber Speed Hump.JPG",
+    "asphalt-hump": "Asphalt Speed Hump.jpg",
     "road-shadows": "A Shaded Road - geograph.org.uk - 182935.jpg",
 }
 
@@ -52,4 +54,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
