@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"id":"central","name":"Central circuit","simulated":true},"geometry":{"type":"LineString","coordinates":[[72.141,21.7675],[72.1438,21.7684],[72.1464,21.7678],[72.1477,21.7657],[72.145,21.7646],[72.1426,21.7652],[72.141,21.7675]]}},
+{"type":"Feature","properties":{"id":"east","name":"East circuit","simulated":true},"geometry":{"type":"LineString","coordinates":[[72.1468,21.7688],[72.1494,21.7697],[72.1511,21.7684],[72.1506,21.7669],[72.1484,21.7663],[72.1468,21.7688]]}}
+]}

@@ -1,0 +1,111 @@
+{
+  "model": {
+    "ready": true,
+    "name": "RoadModel YOLOv8m",
+    "device": "cpu",
+    "classes": {
+      "0": "Heavy-Vehicle",
+      "1": "Light-Vehicle",
+      "2": "Pedestrian",
+      "3": "Crack",
+      "4": "Crack-Severe",
+      "5": "Pothole",
+      "6": "Speed-Bump"
+    },
+    "enabled": [
+      "pothole",
+      "speed breaker"
+    ],
+    "error": null,
+    "sha256": "0ba816b66b588b6e8e8223bc8d02ed3e3c3da2c21abc3542c5a79f462c105551"
+  },
+  "threshold": 0.35,
+  "images": {
+    "clear-road.jpg": {
+      "boxes": [],
+      "latency_ms": 375.1
+    },
+    "multiple-potholes.jpg": {
+      "boxes": [
+        {
+          "type": "pothole",
+          "confidence": 0.9060831069946289,
+          "xyxy": [
+            1.08709716796875,
+            671.925048828125,
+            960.0,
+            1277.744140625
+          ]
+        },
+        {
+          "type": "pothole",
+          "confidence": 0.8132396936416626,
+          "xyxy": [
+            326.7696533203125,
+            262.23590087890625,
+            675.301025390625,
+            425.05291748046875
+          ]
+        },
+        {
+          "type": "pothole",
+          "confidence": 0.7634580135345459,
+          "xyxy": [
+            356.23779296875,
+            128.7212677001953,
+            578.7091064453125,
+            237.64805603027344
+          ]
+        },
+        {
+          "type": "pothole",
+          "confidence": 0.7477180361747742,
+          "xyxy": [
+            577.47509765625,
+            165.3990478515625,
+            702.64501953125,
+            255.73599243164062
+          ]
+        },
+        {
+          "type": "pothole",
+          "confidence": 0.6852191686630249,
+          "xyxy": [
+            236.8873748779297,
+            178.77099609375,
+            369.87554931640625,
+            261.7499694824219
+          ]
+        }
+      ],
+      "latency_ms": 208.6
+    },
+    "painted-bump.jpg": {
+      "boxes": [
+        {
+          "type": "pothole",
+          "confidence": 0.46835699677467346,
+          "xyxy": [
+            269.6676330566406,
+            270.4618225097656,
+            359.6087951660156,
+            298.8838806152344
+          ]
+        }
+      ],
+      "latency_ms": 181.5
+    },
+    "pothole.jpg": {
+      "boxes": [],
+      "latency_ms": 188.7
+    },
+    "road-shadows.jpg": {
+      "boxes": [],
+      "latency_ms": 170.0
+    },
+    "unpainted-bump.jpg": {
+      "boxes": [],
+      "latency_ms": 187.7
+    }
+  }
+}
