@@ -14,3 +14,6 @@ pytest==8.4.1
 
 wsproto==1.2.0
 python-dotenv==1.1.1
+filelock==3.29.2
+pillow==13.0.0
+websockets==17.4

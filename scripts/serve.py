@@ -1,12 +1,12 @@
-"""Serve the built console and its API on one loopback socket."""
+﻿"""Serve the built console and its API on one loopback socket."""
 import argparse
 import asyncio
+import hashlib
 import json
 import os
 import socket
 import sys
 import urllib.request
-import uuid
 import webbrowser
 from pathlib import Path
 
@@ -14,6 +14,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 os.chdir(ROOT)
 RUNTIME = ROOT / ".runtime"
+
+
+def instance_marker(directory):
+    key = hashlib.sha256(os.fsencode(Path(directory).resolve())).hexdigest()[:20]
+    return RUNTIME / f"instance-{key}.json"
 
 
 def available(start):
@@ -34,7 +39,7 @@ def stop():
         print("Stop requested for", info["url"])
 
 
-async def serve(open_browser):
+async def serve(open_browser, marker):
     import uvicorn
     from dotenv import load_dotenv
     load_dotenv(ROOT / ".env")
@@ -44,10 +49,10 @@ async def serve(open_browser):
     sock = available(int(os.environ.get("ROADSENSE_PORT", 8000)))
     port = sock.getsockname()[1]
     url = f"http://127.0.0.1:{port}"
-    marker = RUNTIME / f"instance-{uuid.uuid4().hex}.json"
+    marker.with_suffix(".stop").unlink(missing_ok=True)
     marker.write_text(json.dumps(dict(pid=os.getpid(), url=url)))
     server = uvicorn.Server(uvicorn.Config("backend.app.main:app", host="127.0.0.1", port=port,
-                                            ws="wsproto", access_log=False))
+                                            ws="wsproto", access_log=False, timeout_graceful_shutdown=5))
     async def monitor():
         while not server.started:
             await asyncio.sleep(.1)
@@ -80,5 +85,18 @@ if __name__ == "__main__":
     if args.stop:
         stop()
     else:
-        asyncio.run(serve(not args.no_browser))
+        from dotenv import load_dotenv
+        from filelock import FileLock, Timeout
+        load_dotenv(ROOT / ".env")
+        directory = Path(os.getenv("ROADSENSE_DATA", ROOT / "backend")).resolve()
+        RUNTIME.mkdir(exist_ok=True)
+        marker = instance_marker(directory)
+        try:
+            with FileLock(str(marker.with_suffix(".lock")), timeout=0):
+                asyncio.run(serve(not args.no_browser, marker))
+        except Timeout:
+            url = json.loads(marker.read_text())["url"] if marker.exists() else None
+            print("RoadSense is already running at", url or "a port being selected")
+            if url and not args.no_browser:
+                webbrowser.open(url)
 

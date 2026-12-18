@@ -98,6 +98,8 @@ def test_real_api_websocket_and_manual_workflow(tmp_path):
         assert detect(b"invalid").status_code == 422
         result = detect().json()
         assert result["boxes"] and result["latency_ms"] > 0
+        speed_bump = (ROOT / "data/sample-images/speedbump.jpg").read_bytes()
+        assert any(box["type"] == "speed breaker" for box in detect(speed_bump).json()["boxes"])
         assert client.get("/api/hazards").json() == []
         data["source"] = "video"
         for _ in range(4):

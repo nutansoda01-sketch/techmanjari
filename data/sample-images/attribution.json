@@ -70,5 +70,32 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:A_Shaded_Road_-_geograph.org.uk_-_182935.jpg",
     "download": "https://upload.wikimedia.org/wikipedia/commons/7/7f/A_Shaded_Road_-_geograph.org.uk_-_182935.jpg"
+  },
+  {
+    "file": "dhaka.jpg",
+    "title": "Speed breaker in dhaka.jpg",
+    "author": "Wasiul Bahar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Speed_breaker_in_dhaka.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Speed_breaker_in_dhaka.jpg/960px-Speed_breaker_in_dhaka.jpg"
+  },
+  {
+    "file": "approach.jpg",
+    "title": "Road 16.jpg",
+    "author": "Geology HK",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Road_16.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Road_16.jpg/960px-Road_16.jpg"
+  },
+  {
+    "file": "speedbump.jpg",
+    "title": "SpeedBump.JPG",
+    "author": "Vitaly Barsov",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SpeedBump.JPG",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/SpeedBump.JPG/960px-SpeedBump.JPG"
   }
 ]

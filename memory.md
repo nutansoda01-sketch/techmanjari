@@ -1,11 +1,17 @@
-﻿# RoadSense AI development memory
+# RoadSense AI development memory
 
 ## 1. Project Overview
-Local exhibition dashboard with genuine road-anomaly inference, simulated GPS and shared vehicle warnings. See PROJECT_SPEC.md for all requirements.
+
+Local exhibition system for actual webcam or uploaded-file inference, encounter confirmation, simulated Bhavnagar coordinates, shared warnings and vehicle speed telemetry. PROJECT_SPEC.md preserves the original requirements verbatim.
+
 ## 2. Development Environment
-Windows host, PowerShell. Target macOS and Windows localhost.
+
+Windows 10, PowerShell, project E:/techmanjari. Installed venv Python 3.12.14, Node 22.12.0, npm 10.9.0, CPU Torch 2.7.1, Ultralytics 8.3.203. Current system Python 3.15 is outside the supported versions. The bundled 3.12 interpreter was used to create .venv. On this machine Node lives under the user's node/node-v22.12.0-win-x64 directory. Only setup or rebuilding needs Node on PATH. All direct dependencies and the npm lockfile are in the repo. macOS launch scripts include Apple Silicon MPS selection and Intel-specific Torch pins.
+
 ## 3. Architecture & Technical Decisions
-Use the current folder as project root. One authoritative FastAPI simulation, browser camera and presentation, persistent SQLite.
+
+Use the existing workspace root. For exhibitions Uvicorn serves the compiled React console, HTTP API and WebSocket on one loopback socket. One authoritative process per data directory advances a software-only simulation. Single-frame uploads preview detections. Temporal webcam/video confirmation creates map hazards. Distinct manual events have null confidence. The default schematic works offline and street tiles are opt-in. Application code uses AGPL-3.0. Media retains each source license.
+
 ## 4. Master Task Checklist
 - T01 completed — initialize recovery files, exact specification and local Git.
 - T02 completed — pin, download, verify and inspect genuine model and upstream licensing.
@@ -14,32 +20,73 @@ Use the current folder as project root. One authoritative FastAPI simulation, br
 - T05 completed — verify route matching, vehicle movement, warnings and speed recovery.
 - T06 completed — verify HTTP and WebSocket workflows including manual mode.
 - T07 completed — build and check camera, upload and overlay interface.
-- T08 pending — build and check live dashboard, map fallback, voice and controls.
+- T08 completed — build and check live dashboard, map fallback, voice and controls.
 - T09 completed — acquire six licensed test scenes and save genuine annotated results.
-- T10 pending — install dependencies and verify local setup and launch.
-- T11 pending — document architecture, demonstration, troubleshooting and handover.
+- T10 completed — install dependencies and verify local setup and launch.
+- T11 completed — document architecture, demonstration, troubleshooting and handover.
+
 ## 5. Overall Completion Percentage
-8/11 verified (72.7%).
+
+11 verified tasks / 11 tracked tasks = 100%. The denominator and original acceptance criteria stayed fixed. Eight supplemental/primary scenes plus three additional speed-hump trials yielded eleven licensed images, exceeding the six required scene categories.
+
 ## 6. Current Task
-T08/T10 browser and launcher verification, then T11 documentation and handover.
+
+Implementation and local exhibition verification complete. Release checkpoint prepared on 2026-12-18.
+
 ## 7. Completed Work
-Initial workspace inspected. Only source prompt present.
+
+Pinned model loading, real image/video/webcam pipeline, capture overlay, source labeling, persistent encounter lifecycle and snapshots, CSV, three-vehicle loop simulation, warning/clear speech dispatch, speed recovery, dashboards and controls, both map modes, setup and lifecycle commands. README.md and EXHIBITION_SCRIPT.md cover setup and the demonstration.
+
 ## 8. Remaining Work
-Complete voice dispatch, launcher lifecycle and final handover checks.
+
+No open implementation tasks. Physical webcam optics, audible output from the venue speakers and macOS/MPS execution require the exhibition hardware. The prompt permits a local camera procedure when hardware is unavailable.
+
 ## 9. Files Created or Modified
-memory.md, AGENTS.md, PROJECT_SPEC.md are recovery documents.
+
+- AGENTS.md, PROJECT_SPEC.md and memory.md support agent handover.
+- backend/app/main.py owns API, lifespan and WebSocket state. detection.py loads the verified model and confirms encounters. database.py persists evidence. models.py validates inputs. simulation.py and route_matching.py implement the vehicle network.
+- backend/tests/test_network.py covers real inference and simulation. test_launcher.py exercises shutdown with an open client.
+- frontend/src/main.tsx, types.ts, style.css and components implement the React console, image controls, map modes, charts, alerts and settings. frontend/package-lock.json locks the build.
+- data/routes.geojson, data/sample-images/attribution.json, the eleven photographs and data/results contain recoverable inputs and output evidence.
+- scripts/download_model.py, fetch_samples.py and evaluate.py reproduce acquisition and inference. setup.py and serve.py support installation, launch and stop. Shell and PowerShell entry points wrap them.
+- README.md, EXHIBITION_SCRIPT.md, LICENSE, .env.example, .gitattributes and .gitignore document and package the exhibition.
+
 ## 10. Commands Executed
-Get-ChildItem -Force, rg --files, Get-Content prompt.
+
+- git init, git hash-object backend/models/best.pt, Get-FileHash, local git add/commit and release tag.
+- Python 3.12 -m venv .venv, project Python -m pip install -r backend/requirements.txt, python -m pip check.
+- npm install, npm ci, npm run build (includes tsc --noEmit), Prettier formatting of newly authored frontend sources.
+- Project Python scripts/download_model.py, scripts/fetch_samples.py, scripts/evaluate.py and scripts/setup.py.
+- Project Python -m pytest -q backend/tests, scripts/serve.py, scripts/serve.py --no-browser and scripts/serve.py --stop.
+- Chrome/Playwright isolated browser exercises, API probes, WebSocket clients, occupied-port startup, repeat launch, and bash -n checks for all three shell scripts.
+
 ## 11. AI Model Status
-Pinned YOLOv8m checkpoint verified and loaded on CPU. IDs 5 and 6 enabled. See data/results/predictions.json for all eight scenes.
+
+Downloaded and validated backend/models/best.pt, 52,022,354 bytes. Model source is collabdoor/road-anomaly-detection at 42b7be9169496a3d2e2904b047c16d7e0d3ea524. Git blob 799e9fba60c74a7e002a59917ec444a6ae121547. SHA-256 0ba816b66b588b6e8e8223bc8d02ed3e3c3da2c21abc3542c5a79f462c105551. Upstream repository license is Apache-2.0. The runtime reported Heavy-Vehicle, Light-Vehicle, Pedestrian, Crack, Crack-Severe, Pothole and Speed-Bump. Enable only class 5 and class 6. At 0.35 the multi-pothole scene returned five boxes (0.685 to 0.906) and Bloomington speedbump.jpg returned a correctly located speed breaker (0.758). Inspect all misses and the painted-bump false classification in data/results/predictions.json.
+
 ## 12. Known Bugs and Blockers
-None recorded yet.
+
+No known blocker to the local exhibition workflow. Headless Chrome reported 'Requested device not found' for a physical camera. A file-backed virtual camera tested MediaDevices and genuine backend inference. Recognition varies by photo, camera position and lighting. Temporal confirmation groups boxes by type per stream. Headless voice checks validate utterance dispatch, not speaker output. Vite emitted a chunk-size advisory. The test suite emitted a Starlette/AnyIO deprecation warning. Neither stopped verification.
+
 ## 13. Testing Results
-Pending.
+
+- Five pytest tests passed, one third-party deprecation warning (12.06 s). Includes both real hazard classes, two synchronized clients, invalid images, snapshot/CSV/persistence, candidate expiry/rearm, wrong-route/segment/direction rejection, Car B 45 to 18 to 45, Car C 45, all manual operations and clean shutdown with an open WebSocket.
+- Production tsc and Vite build passed, dependency check passed, full setup exited 0.
+- Chrome verified built-in still preview and box alignment, upload of image and video, real inference through a virtual camera, single encounter while held, state transitions, CSV download, mobile layout without horizontal overflow, street map with 3 vehicle labels and automatic schematic fallback when tile requests failed.
+- Hindi warning and clearance dispatched once each to browser speech API. Fullscreen, mute, simulation rate and camera-unavailable feedback checked. Browser workflow recorded zero uncaught page errors.
+- Preferred port occupied: selected a free loopback port. Repeated launch reused the running instance. Verified release HTTP, real detection requests and WebSocket on port 8000. Release database contains zero test hazards; tests used isolated databases.
+- Verified attribution/source entries and all eleven annotated files, local README links, source specification checksum and shell syntax.
+
 ## 14. Next Steps
-Inspect upstream repository and local Python, Node and Git tooling.
+
+Open http://127.0.0.1:8000 and follow README.md section Exhibition procedure. Start the simulation, try Test photo, or upload data/sample-images/speedbump.jpg. On the venue laptop test its physical camera and audio before presenting.
+
 ## 15. Resume Checkpoint
-Read latest chronological entry below and checklist before resuming.
+
+Release checkpoint is the local tag exhibition-v1. Resolve its exact commit with git rev-parse exhibition-v1 and inspect git status --short. No pending source modifications are intended after this checkpoint. Runtime artifacts, weights, environments, browser test media, captures and SQLite files are intentionally ignored. Previous verified milestone d26ef47.
+
+In Windows PowerShell from the project root run ./.venv/Scripts/python.exe scripts/serve.py to open the app, or use scripts/serve.py --stop to stop. Validate changes with ./.venv/Scripts/python.exe -m pytest -q backend/tests and npm run build from frontend. On macOS use ./setup.sh then ./start.sh. No file or function is awaiting implementation. If physical camera results differ, begin with frontend/src/components/Camera.tsx, the documented camera procedure and backend/app/detection.py.
+
 ## 16. Session History
 2026-12-18 — first session initialized from the IDE prompt. Entries below extend the sections above.
 
@@ -60,3 +107,8 @@ Testing two additional public-domain speed-hump photographs (rubber and asphalt)
 Improved street-map vehicle labels/bearings and repeated warning suppression when two nearby hazards exchange priority. Rebuild and rerun regression tests before final verification.
 
 T07 verified in desktop Chrome. Test photo showed five genuine boxes. A file-backed virtual MediaDevices camera held the multi-pothole scene and generated exactly one confirmed webcam record. Image upload stayed preview-only; WebM upload confirmed a video event. Manual workflow, two live routes, warning/recovery, export, mobile width and forced-offline fallback passed with zero uncaught page errors. First browser test harness used an incorrect SVG path count and async predicate; corrected test polling and reran successfully. Two extra public-domain speed-hump trials yielded no enabled boxes. Added visible manual/AI subtotals and distinct schematic hazard shapes. Next verify speech dispatch, online tiles, setup/stop/port conflicts and final docs.
+Full scripts/setup.py succeeded with exit 0, pip/npm CI, compiled UI, initialized SQLite and validated model. Added single-instance data-directory locking and non-destructive port selection. Headless Chrome without a virtual device reported Requested device not found. Voice smoke test identified the wrapping Audio label obscured the button accessible name; gave it an explicit name. README and exhibition script drafted. Next rebuild, test voice/fullscreen/map and launch release.
+Voice/fullscreen/map browser tests passed after accessible label fix. Genuine Hindi warning and clearance dispatched once each; headless audio not audibly verified. Street view loaded all three labels. Setup exited 0; bash syntax, pip check and repeat pytest passed. Occupied 8071 selected 51209, duplicate launcher reused its URL. Three extra photos yielded a Speed-Bump prediction (~0.76) in the Bloomington photograph. Added all trials and licenses and reran evaluation on eleven scenes. Next inspect box, verify stop and open normal release server.
+Shutdown validation uncovered a WebSocket coroutine still waiting after its client disconnected under wsproto; older test process remained in Uvicorn graceful shutdown. Added explicit websocket.disconnect handling and a five-second shutdown bound. Restart and verify a live connected socket closes cleanly, then relaunch the final server.
+
+2026-12-18 18:11 IST - Final validation. Added a subprocess regression for WebSocket shutdown, verified release serving and the two genuine demonstration scenes on port 8000. Local launch and clean-stop tests passed. Updated all recovery sections and exhibition documentation. Tag exhibition-v1 identifies the final verified source tree.

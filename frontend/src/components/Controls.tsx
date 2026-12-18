@@ -84,7 +84,7 @@ export default function Controls({
           </h2>
           <label>
             Audio
-            <button onClick={() => setVoice(!voice)}>
+            <button aria-label={voice ? "Mute" : "Enable voice"} onClick={() => setVoice(!voice)}>
               {voice ? "Mute" : "Enable voice"}
             </button>
           </label>

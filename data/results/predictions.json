@@ -21,13 +21,21 @@
   },
   "threshold": 0.35,
   "images": {
+    "approach.jpg": {
+      "boxes": [],
+      "latency_ms": 350.4
+    },
     "asphalt-hump.jpg": {
       "boxes": [],
-      "latency_ms": 348.0
+      "latency_ms": 185.6
     },
     "clear-road.jpg": {
       "boxes": [],
-      "latency_ms": 207.1
+      "latency_ms": 178.4
+    },
+    "dhaka.jpg": {
+      "boxes": [],
+      "latency_ms": 184.4
     },
     "multiple-potholes.jpg": {
       "boxes": [
@@ -82,7 +90,7 @@
           ]
         }
       ],
-      "latency_ms": 221.6
+      "latency_ms": 199.2
     },
     "painted-bump.jpg": {
       "boxes": [
@@ -97,23 +105,38 @@
           ]
         }
       ],
-      "latency_ms": 183.3
+      "latency_ms": 179.5
     },
     "pothole.jpg": {
       "boxes": [],
-      "latency_ms": 190.0
+      "latency_ms": 169.8
     },
     "road-shadows.jpg": {
       "boxes": [],
-      "latency_ms": 169.3
+      "latency_ms": 167.4
     },
     "rubber-hump.jpg": {
       "boxes": [],
-      "latency_ms": 182.3
+      "latency_ms": 179.2
+    },
+    "speedbump.jpg": {
+      "boxes": [
+        {
+          "type": "speed breaker",
+          "confidence": 0.7578644156455994,
+          "xyxy": [
+            323.32470703125,
+            253.4739990234375,
+            610.9125366210938,
+            297.0903625488281
+          ]
+        }
+      ],
+      "latency_ms": 167.2
     },
     "unpainted-bump.jpg": {
       "boxes": [],
-      "latency_ms": 182.1
+      "latency_ms": 178.4
     }
   }
 }

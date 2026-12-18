@@ -168,7 +168,12 @@ def create_app(directory=None):
                                         vehicles=state.sim.vehicles(), hazards=state.db.hazards(),
                                         events=state.db.events(), settings=state.sim.settings.model_dump(),
                                         model=state.detector.info(), database="online"))
-                await asyncio.sleep(.4)
+                try:
+                    message = await asyncio.wait_for(ws.receive(), timeout=.4)
+                    if message["type"] == "websocket.disconnect":
+                        break
+                except TimeoutError:
+                    pass
         except (WebSocketDisconnect, OSError):
             pass
 

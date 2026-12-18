@@ -56,7 +56,9 @@ export default function Camera({
     tracks.current = null;
     if (video.current) {
       video.current.pause();
+      video.current.removeAttribute("src");
       video.current.srcObject = null;
+      video.current.load();
     }
     setSource("standby");
     setUrl("");
