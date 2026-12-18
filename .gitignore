@@ -1,0 +1,15 @@
+.venv/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.pt
+backend/snapshots/
+*.sqlite*
+*.db
+__pycache__/
+.pytest_cache/
+.runtime/
+*.log
+.DS_Store
